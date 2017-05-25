@@ -1,0 +1,76 @@
+# Welcome to the Labnesia wiki!
+
+## Overview
+
+Labnesia is a 2 dimensional esoteric language with a toroidal topology. When a Labnesia program is run, it first pads the code to be the smallest bounding rectangle on all the characters, including whitespace. The Instructional Pointer (henceforth "IP") starts in the upper right and moves right along the top row, at least until it's direction is changed.
+
+The most unique thing about Labnesia is that it has no memory model separate from the source code itself.
+
+Labnesia has a variety of commands, each with up to 2 parameters, found on the space to the left and right of the IP. When taking parameters from the source code, the ASCII value of the adjacent spaces are read. By default, the first is taken from the left, and the second from the right. We'll call these `a` and `b` respectively. 
+
+For example, when executing the `-` command going right (see below), it would evaluate to 40, because `ASCII value of Y - ASCII value of 1 = 89 - 49 = 40`. It evaluates to `Y - 1` because `Y` is on the left of the IP executing the `-` command. If executing it from the other direction, it would instead evaluate to -40:
+
+    Y
+    -
+    1
+
+When doing any operation with a return value, the result is put on the grid, replacing the command that gave that value. For the example above, the grid after executing `-` going right would look like this (because `(` is the character with an ASCII value of 40:
+
+    Y
+    (
+    1
+
+This means that in order to do another `-` command, you would have to somehow put another `-` on the grid somewhere.
+
+## List of commands
+
+Any unrecognized ASCII value, including negative ones, will be ignored when trying to execute them.
+
+***This is an incomplete list.***
+
+### IP manipulation
+
+Cmd | Effect
+--- | ------
+`>` | **Go right.** Sets the direction of the IP to right (East).
+`<` | **Go left.** Sets the direction of the IP to left (West).
+`v` | **Go down.** Sets the direction of the IP to down (South).
+`^` | **Go up.** Sets the direction of the IP to up (North).
+`#` | **Skip.** Does not execute the next command.
+`!` | **Conditional skip.** Skips the next command if `a > b`. Otherwise, it does nothing.
+`/` | **NE-SW Mirror.** Changes the IP direction: `N <-> E and S <-> W`.
+`\` | **NW-SE Mirror.** Changes the IP direction: `N <-> W and S <-> E`.
+`&` | **Switch.** Switches the order that the parameters are taken in for the rest of the program, or until changed back.
+`@` | **Quit.** Ends the program.
+
+### Mathematical operators
+
+Cmd | Effect
+--- | ------
+`+` | **Add.** Replaces itself with `a + b`.
+`-` | **Subtract.** Replaces itself with `a - b`.
+`*` | **Multiply.** Replaces itself with `a * b`.
+`=` | **Divide.** Replaces itself with `a / b`.
+`%` | **Modulo.** Replaces itself with `a % b`.
+
+### Source code manipulation
+
+When shifting rows and columns, the character that gets pushed off of the grid wraps around to fill the hole left by the row in order to conserve the rectangle shape of the code.
+
+Cmd | Effect
+--- | ------
+`r` | **.** 
+`u` | **.** 
+`l` | **.** 
+`d` | **.** 
+`$` | **Copy.** Replaces itself with the first parameter.
+
+### I/O
+
+Cmd | Effect
+--- | ------
+`?` | **Input.** Replaces itself with the next character from input.
+`~` | **Integer output.** Instead of executing the next command, prints the ASCII value associated with it followed by a space.
+`'` | **Character output.** Instead of executing the next command, prints the character associated with it.
+`"` | **Print mode.** Toggles print mode, which prints the character of every commend instead of executing it up until the next `"`
+
