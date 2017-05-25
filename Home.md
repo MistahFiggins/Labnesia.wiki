@@ -59,11 +59,17 @@ When shifting rows and columns, the character that gets pushed off of the grid w
 
 Cmd | Effect
 --- | ------
+`R` | **Hard Shift Right.** 
+`U` | **Hard Shift Up.** 
+`L` | **Hard Shift Left.** 
+`D` | **Hard Shift Down.** 
 `r` | **.** 
 `u` | **.** 
 `l` | **.** 
 `d` | **.** 
-`$` | **Copy.** Replaces itself with the first parameter.
+`$` | **Self-copy.** Replaces itself with the first parameter.
+`.` | **Copy.** Replaces the second parameter with the first.
+`,` | **Conditional Copy.** Replaces the second parameter with the first. If they are the same, skip the next instruction.
 
 ### I/O
 
