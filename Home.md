@@ -8,13 +8,13 @@ The most unique thing about Labnesia is that it has no memory model separate fro
 
 Labnesia has a variety of commands, each with up to 2 parameters, found on the space to the left and right of the IP. When taking parameters from the source code, the ASCII value of the adjacent spaces are read. By default, the first is taken from the left, and the second from the right. We'll call these `a` and `b` respectively. 
 
-For example, when executing the `-` command going right (see below), it would evaluate to 40, because `ASCII value of Y - ASCII value of 1 = 89 - 49 = 40`. It evaluates to `Y - 1` because `Y` is on the left of the IP executing the `-` command. If executing it from the other direction, it would instead evaluate to -40:
+For example, when executing the `-` command going right (see below), it would evaluate to `40`, because `ASCII value of Y - ASCII value of 1 = 89 - 49 = 40`. It evaluates to `Y - 1` because `Y` is on the left of the IP executing the `-` command. If executing it from the other direction, it would instead evaluate to `-40`):
 
     Y
     -
     1
 
-When doing any operation with a return value, the result is put on the grid, replacing the command that gave that value. For the example above, the grid after executing `-` going right would look like this (because `(` is the character with an ASCII value of 40:
+When doing any operation with a return value, the result is put on the grid, replacing the command that gave that value. For the example above, the grid after executing `-` going right would look like this (because `(` is the character with an ASCII value of 40):
 
     Y
     (
@@ -36,7 +36,7 @@ Cmd | Effect
 `<` | **Go left.** Sets the direction of the IP to left (West).
 `v` | **Go down.** Sets the direction of the IP to down (South).
 `^` | **Go up.** Sets the direction of the IP to up (North).
-`#` | **Skip.** Does not execute the next command.
+`$` | **Skip.** Does not execute the next command.
 `!` | **Conditional skip.** Skips the next command if `a > b`. Otherwise, it does nothing.
 `;` | **Skip Mode.** Skips commands until the next `;`
 `/` | **NE-SW Mirror.** Changes the IP direction: `N <-> E and S <-> W`.
@@ -53,6 +53,8 @@ Cmd | Effect
 `*` | **Multiply.** Replaces itself with `a * b`.
 `=` | **Divide.** Replaces itself with `a / b`.
 `%` | **Modulo.** Replaces itself with `a % b`.
+`(` | **Decrement.** Subtract 1 from the first parameter.
+`)` | **Increment.** Add 1 to the first parameter.
 
 ### Source code manipulation
 
@@ -90,6 +92,9 @@ All ASCII values under and including 32 are designated no-ops. In other words, t
 Cmd | Effect
 --- | ------
  `0-9` | **Sub-program.** Declares or executes a sub-program. See below for specifics. [**not implemented/described yet**]
+`\|` | **Vertical connector.** Links with other vertical or all way connectors to bond rows. See the section of connectors for more info.
+`_` | **Horizontal connector.** Links with other horizontal or all way connectors to bond columns. See the section of connectors for more info.
+`#` | **All way connector.**  Links with other connectors to bond rows and/or columns. See the section of connectors for more info.
 
 ## Examples
 
