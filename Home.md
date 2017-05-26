@@ -38,6 +38,7 @@ Cmd | Effect
 `^` | **Go up.** Sets the direction of the IP to up (North).
 `#` | **Skip.** Does not execute the next command.
 `!` | **Conditional skip.** Skips the next command if `a > b`. Otherwise, it does nothing.
+`;` | **Skip Mode.** Skips commands until the next `;`
 `/` | **NE-SW Mirror.** Changes the IP direction: `N <-> E and S <-> W`.
 `\` | **NW-SE Mirror.** Changes the IP direction: `N <-> W and S <-> E`.
 `&` | **Switch.** Switches the order that the parameters are taken in for the rest of the program, or until changed back.
@@ -55,19 +56,21 @@ Cmd | Effect
 
 ### Source code manipulation
 
-When shifting rows and columns, the character that gets pushed off of the grid wraps around to fill the hole left by the row in order to conserve the rectangle shape of the code.
+When shifting rows and columns, the character that gets pushed off of the grid wraps around to fill the hole left by the row in order to conserve the rectangle shape of the code. All shifts also carry the IP with it unless stated otherwise.
 
 Cmd | Effect
 --- | ------
-`R` | **Hard Shift Right.** 
-`U` | **Hard Shift Up.** 
-`L` | **Hard Shift Left.** 
-`D` | **Hard Shift Down.** 
-`r` | **.** 
-`u` | **.** 
-`l` | **.** 
-`d` | **.** 
-`$` | **Self-copy.** Replaces itself with the first parameter.
+`R` | **Self Shift Right.** Shifts the row that the IP is on right one.
+`U` | **Self Shift Up.** Shifts the column that the IP is on up one.
+`L` | **Self Shift Left.** Shifts the row that the IP is on left one.
+`D` | **Self Shift Down.** Shifts the column that the IP is on down one.
+`r` | **Parameter/Next Shift Right.** If the IP is going horizontally, moves the row that the first parameter is on right one. If the IP is going vertically, it moves the row directly in front of the IP right one.
+`u` | **Parameter/Next Shift Up.** If the IP is going vertically, moves the column that the first parameter is on up one. If the IP is going horizontally, it moves the column directly in front of the IP up one.
+`l` | **Parameter/Next Shift Left.** If the IP is going horizontally, moves the row that the first parameter is on left one. If the IP is going vertically, it moves the row directly in front of the IP left one.
+`d` | **Parameter/Next Shift Down.** If the IP is going vertically, moves the column that the first parameter is on down one. If the IP is going horizontally, it moves the column directly in front of the IP down one.
+`g` | **Get.** Replaces itself with the character at `(a, b)`.
+`p` | **Put.** Replaces the character at (a, b) with the next character that the IP would execute. Then, skip the next command. This has the option to expand the 
+`:` | **Self-copy.** Replaces itself with the first parameter.
 `.` | **Copy.** Replaces the second parameter with the first.
 `,` | **Conditional Copy.** Replaces the second parameter with the first. If they are the same, skip the next instruction.
 
@@ -80,3 +83,40 @@ Cmd | Effect
 `'` | **Character output.** Instead of executing the next command, prints the character associated with it.
 `"` | **Print mode.** Toggles print mode, which prints the character of every commend instead of executing it up until the next `"`
 
+### Others/Misc
+
+All ASCII values under and including 32 are designated no-ops. In other words, there will (very, very, likely) not be a future update to this language that adds functionality to these values.
+
+Cmd | Effect
+--- | ------
+ `0-9` | **Sub-program.** Declares or executes a sub-program. See below for specifics. [**not implemented/described yet**]
+
+## Examples
+
+### Shifting
+
+In these examples, the `@` will be the IP, and arrows (`->`, `<-`, `v`, and `^`) will represent which rows/columns will be shifted and how. The `#` is the space the first parameter is in.
+
+#### IP going right
+
+        Uu
+        ^^
+    l<- #  ->r
+    L<- @  ->R
+        vv
+        Dd
+
+When going left, the `d` and `u` arrows would be on the left side of the IP. With the parameter side switched, the `l` and`r` arrows would be below the IP.
+
+#### IP going up
+
+        Uu
+        ^^
+    l<-    ->r
+    L<- @# ->R
+        vv
+        Dd
+
+When going down, the `d` and `u` arrows would be on the left side of the IP. With the parameter side switched, the `l` and`r` arrows would be below the IP.
+
+A good way to thing about the parameter/next shifting commands is to imagine shifting the tile that is diagonally adjacent to the IP on the parameter and next command side. (if the IP is moving right with the parameter side above it, shift the tile to the upper-right of the IP)
