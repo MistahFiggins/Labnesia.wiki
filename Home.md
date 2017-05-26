@@ -1,5 +1,23 @@
 # Welcome to the Labnesia wiki!
 
+<sub>
+Jump to:
+
+* [Overview](https://github.com/MistahFiggins/Labnesia/wiki#overview)
+
+* [List of commands] ()
+
+  * [IP Manipulation] ()
+
+  * stuff
+
+  * other stuff
+
+  * more stuff
+
+* [Examples] ()
+</sub>
+
 ## Overview
 
 Labnesia is a 2 dimensional esoteric language with a toroidal topology. When a Labnesia program is run, it first pads the code to be the smallest bounding rectangle on all the characters, including whitespace. The Instructional Pointer (henceforth "IP") starts in the upper right and moves right along the top row, at least until it's direction is changed.
@@ -83,6 +101,7 @@ Cmd | Effect
 `?` | **Input.** Replaces itself with the next character from input.
 `~` | **Integer output.** Instead of executing the next command, prints the ASCII value associated with it followed by a space.
 `'` | **Character output.** Instead of executing the next command, prints the character associated with it.
+<code>`</code> | **Backwards character output.** print the character associated with the character directly behind the IP. Useful after mathematical operations.
 `"` | **Print mode.** Toggles print mode, which prints the character of every commend instead of executing it up until the next `"`
 
 ### Others/Misc
@@ -95,6 +114,8 @@ Cmd | Effect
 `\|` | **Vertical connector.** Links with other vertical or all way connectors to bond rows. See the section of connectors for more info.
 `_` | **Horizontal connector.** Links with other horizontal or all way connectors to bond columns. See the section of connectors for more info.
 `#` | **All way connector.**  Links with other connectors to bond rows and/or columns. See the section of connectors for more info.
+`j` | **Jump.** Do not execute the next a commands
+`k` | **Repeat.** Execute the next command a times. If the command changes during repetition, the new command will be executed instead of the old. This applies to sub-programs too.
 
 ## Examples
 
