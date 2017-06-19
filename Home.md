@@ -5,17 +5,21 @@ Jump to:
 
 * [Overview](https://github.com/MistahFiggins/Labnesia/wiki#overview)
 
-* [List of commands] ()
+* [List of commands](https://github.com/MistahFiggins/Labnesia/wiki#list-of-commands)
 
-  * [IP Manipulation] ()
+  * [IP Manipulation](https://github.com/MistahFiggins/Labnesia/wiki#ip-manipulation)
 
-  * stuff
+  * [Mathematical Operators](https://github.com/MistahFiggins/Labnesia/wiki#mathematical-operators)
 
-  * other stuff
+  * [Source Code Manipulation](https://github.com/MistahFiggins/Labnesia/wiki#source-code-manipulation)
 
-  * more stuff
+  * [I/O](https://github.com/MistahFiggins/Labnesia/wiki#io)
 
-* [Examples] ()
+  * [Others/Misc](https://github.com/MistahFiggins/Labnesia/wiki#othersmisc)
+
+* [Examples](https://github.com/MistahFiggins/Labnesia/wiki#examples)
+
+  * [Shifting](https://github.com/MistahFiggins/Labnesia/wiki#shifting)
 </sub>
 
 ## Overview
