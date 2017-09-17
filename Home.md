@@ -24,7 +24,7 @@ Jump to:
 
 ## Overview
 
-Labnesia is a 2 dimensional esoteric language with a toroidal topology. When a Labnesia program is run, it first pads the code with null bytes (ASCII 0) to be the smallest bounding rectangle on all the characters, including whitespace. The Instructional Pointer (henceforth "IP") starts in the upper right and moves right along the top row, at least until it's direction is changed.
+Labnesia is a 2 dimensional esoteric language with a toroidal topology. When a Labnesia program is run, it first pads the code with null bytes (ASCII 0) to be the smallest bounding rectangle on all the characters, including whitespace. The Instructional Pointer (henceforth "IP") starts in the upper left and moves right along the top row, at least until it's direction is changed.
 
 The most unique thing about Labnesia is that it has no memory model separate from the source code itself.
 
