@@ -82,6 +82,8 @@ Cmd | Effect
 
 When shifting rows and columns, the character that gets pushed off of the grid wraps around to fill the hole left by the row in order to conserve the rectangle shape of the code. All shifts also carry the IP with it unless stated otherwise.
 
+When using get or put, the upper left character from the beginning
+
 Cmd | Effect
 --- | ------
 `R` | **Self Shift Right.** Shifts the row that the IP is on right one.
